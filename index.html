@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitForge Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="FitForge Logo">
+    </div>
+    <h1>FITFORGE</h1>
+    <p class="tagline">Forge your fitness</p>
+    <button class="profile-btn">👤 Profile</button>
+  </header>
+
+  <div class="greeting">Hello Username</div>
+
+  <!-- Yoga Button -->
+  <button id="yogaBtn" class="option-btn yoga-btn">🧘 Yoga</button>
+  <div id="yogaOptions" class="dropdown">
+    <button onclick="selectYoga('Leg')">Leg</button>
+    <button onclick="selectYoga('Arm')">Arm</button>
+    <button onclick="selectYoga('Back')">Back</button>
+    <button onclick="selectYoga('Head')">Head</button>
+    <button onclick="selectYoga('Muscle')">Muscle</button>
+    <button onclick="selectYoga('Knees')">Knees</button>ru 
+  </div>
+
+  <!-- Diet Button -->
+  <button id="dietBtn" class="option-btn diet-btn" style="display:none;">🥗 Diet</button>
+  <div id="dietOptions" class="dropdown">
+    <button onclick="selectDiet('Veg')">Veg</button>
+    <button onclick="selectDiet('Non-Veg')">Non-Veg</button>
+  </div>
+
+  <!-- Get Result Button -->
+  <div class="result-btn-container">
+    <button id="getResultBtn" class="get-result">Get Result</button>
+  </div>
+
+  <!-- Result Box -->
+  <div id="resultBox" class="result-box" style="display:none;">
+    <h2>Your Fitness Plan</h2>
+    <p id="selectedYoga">Yoga: -</p>
+    <p id="selectedDiet">Diet: -</p>
+    <div id="recommendation"></div>
+  </div>
+
+  <!-- Profile popup -->
+  <div id="profilePopup" class="profile-popup">
+    <div class="profile-content">
+      <span id="closePopup" class="close-btn">&times;</span>
+      <h2>Profile Details</h2>
+      <p id="profileName" class="profile-text"></p>
+      <p id="profileHeight" class="profile-text"></p>
+      <p id="profileWeight" class="profile-text"></p>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitForge Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="FitForge Logo">
+    </div>
+    <h1>FITFORGE</h1>
+    <p class="tagline">Forge your fitness</p>
+    <button class="profile-btn" id="profileBtn">👤 Profile</button>
+  </header>
+
+  <!-- Greeting Section -->
+  <div class="greeting" id="greetingText">Hello, User</div>
+
+  <!-- Yoga Button -->
+  <button id="yogaBtn" class="option-btn yoga-btn">🧘 Yoga</button>
+
+  <div id="yogaOptions" class="dropdown">
+    <button onclick="selectYoga('Leg')">Leg</button>
+    <button onclick="selectYoga('Arm')">Arm</button>
+    <button onclick="selectYoga('Back')">Back</button>
+    <button onclick="selectYoga('Head')">Head</button>
+    <button onclick="selectYoga('Muscle')">Muscle</button>
+    <button onclick="selectYoga('Knees')">Knees</button>
+  </div>
+
+  <!-- Diet Button -->
+<button id="dietBtn" class="option-btn diet-btn" style="display:none;">🥗 Diet</button>
+
+<div id="dietOptions" class="dropdown">
+  <button onclick="selectDiet('Veg')">Veg</button>
+  <button onclick="selectDiet('Non-Veg')">Non-Veg</button>
+</div>
+
+<!-- Get Result Button (Will show below Diet options) -->
+<div style="margin-top: 15px;">
+  <button id="getResultBtn" class="get-result">Get Result</button>
+</div>
+
+  <!-- Result Box -->
+  <div id="resultBox" class="result-box" style="display:none;">
+    <h2>Your Fitness Plan</h2>
+    <p id="selectedYoga">Yoga: -</p>
+    <p id="selectedDiet">Diet: -</p>
+    <div id="recommendation"></div>
+  </div>
+
+  <!-- Profile Popup -->
+  <div id="profilePopup" class="profile-popup">
+    <div class="profile-content">
+      <span id="closePopup" class="close-btn">&times;</span>
+      <h2>Profile Details</h2>
+      <p id="profileName"></p>
+      <p id="profileHeight"></p>
+      <p id="profileWeight"></p>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <!-- All Scripts Combined -->
+ <script>
+document.addEventListener("DOMContentLoaded", async () => {
+  /* ======================
+     PROFILE LOGIC
+  ======================= */
+  const profileBtn = document.querySelector(".profile-btn");
+  const profilePopup = document.getElementById("profilePopup");
+  const closePopup = document.getElementById("closePopup");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  const profileName = document.getElementById("profileName");
+  const profileHeight = document.getElementById("profileHeight");
+  const profileWeight = document.getElementById("profileWeight");
+  const greetingText = document.querySelector(".greeting");
+
+  const userName = localStorage.getItem("userName") || "User";
+  const userHeight = localStorage.getItem("userHeight") || "Not provided";
+  const userWeight = localStorage.getItem("userWeight") || "Not provided";
+
+  profileBtn.textContent = `Hey ${userName}`;
+  greetingText.textContent = `Hello, ${userName}`;
+
+  profileBtn.addEventListener("click", () => {
+    profileName.textContent = `Name: ${userName}`;
+    profileHeight.textContent = `Height: ${userHeight} cm`;
+    profileWeight.textContent = `Weight: ${userWeight} kg`;
+    profilePopup.style.display = "flex";
+  });
+
+  closePopup.addEventListener("click", () => {
+    profilePopup.style.display = "none";
+  });
+
+  window.addEventListener("click", (e) => {
+    if (e.target === profilePopup) {
+      profilePopup.style.display = "none";
+    }
+  });
+
+  logoutBtn.addEventListener("click", () => {
+    localStorage.clear();
+    window.location.href = "login.html";
+  });
+
+  /* ======================
+     MAIN DASHBOARD LOGIC
+  ======================= */
+  const yogaBtn = document.getElementById("yogaBtn");
+  const yogaOptions = document.getElementById("yogaOptions");
+  const dietBtn = document.getElementById("dietBtn");
+  const dietOptions = document.getElementById("dietOptions");
+  const getResultBtn = document.getElementById("getResultBtn");
+
+  const resultBox = document.getElementById("resultBox");
+  const selectedYoga = document.getElementById("selectedYoga");
+  const selectedDiet = document.getElementById("selectedDiet");
+  const recommendation = document.getElementById("recommendation");
+
+  let yogaChoice = "";
+  let dietChoice = "";
+  let fitnessData = null;
+
+  // Load data.json dynamically
+  try {
+    const resp = await fetch("data.json");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    fitnessData = await resp.json();
+  } catch (err) {
+    console.error("Failed to load data.json:", err);
+    alert("Could not load fitness data. Please check your data.json file.");
+  }
+
+  /* ======================
+     TOGGLE BUTTONS
+  ======================= */
+  yogaBtn.addEventListener("click", () => {
+    yogaOptions.style.display = yogaOptions.style.display === "block" ? "none" : "block";
+  });
+
+  dietBtn.addEventListener("click", () => {
+    dietOptions.style.display = dietOptions.style.display === "block" ? "none" : "block";
+  });
+
+  /* ======================
+     SELECT YOGA
+  ======================= */
+  window.selectYoga = (choice) => {
+    yogaChoice = choice;
+    selectedYoga.textContent = `Yoga: ${choice}`;
+    dietBtn.style.display = "block";
+    yogaOptions.style.display = "none";
+
+    // Hide result and Get Result button until diet is chosen
+    resultBox.style.display = "none";
+    getResultBtn.style.display = "none";
+  };
+
+  /* ======================
+     SELECT DIET
+  ======================= */
+  window.selectDiet = (choice) => {
+    dietChoice = choice;
+    selectedDiet.textContent = `Diet: ${choice}`;
+    dietOptions.style.display = "none";
+
+    // Show Get Result button only if both are selected
+    if (yogaChoice && dietChoice) {
+      getResultBtn.style.display = "block";
+    }
+
+    resultBox.style.display = "none";
+  };
+
+  /* ======================
+     GENERATE FINAL RESULT
+  ======================= */
+  getResultBtn.addEventListener("click", () => {
+    if (!yogaChoice || !dietChoice) {
+      alert("Please select both Yoga and Diet options!");
+      return;
+    }
+
+    // --- Yoga Recommendation ---
+    const yogaPoses = fitnessData?.yoga?.[yogaChoice] || [];
+    const randomPose = yogaPoses.length > 0
+      ? yogaPoses[Math.floor(Math.random() * yogaPoses.length)]
+      : null;
+
+    let yogaHTML = randomPose
+      ? `<strong>${randomPose.name}</strong><br>
+         <em>Benefit:</em> ${randomPose.benefit}<br>
+         <ol>${randomPose.steps.map(step => `<li>${step}</li>`).join('')}</ol>`
+      : `<p>No yoga poses found for ${yogaChoice}.</p>`;
+
+    // --- Diet Recommendation ---
+    const dietPlan = fitnessData?.diet?.[dietChoice] || {};
+    const bodyPartDiet = dietPlan[yogaChoice] || dietPlan["default"] || {
+      eat: ["Fruits", "Vegetables"],
+      avoid: ["Junk food", "Sugary drinks"]
+    };
+
+    let dietHTML = `
+      <strong>Foods to Eat:</strong>
+      <ul>${bodyPartDiet.eat.map(food => `<li>${food}</li>`).join('')}</ul>
+      <strong>Foods to Avoid:</strong>
+      <ul>${bodyPartDiet.avoid.map(food => `<li>${food}</li>`).join('')}</ul>
+    `;
+
+    // Display both recommendations
+    recommendation.innerHTML = `
+      <div class="yoga-section">
+        <h3>Recommended Yoga</h3>
+        ${yogaHTML}
+      </div>
+      <div class="diet-section">
+        <h3>Diet Plan</h3>
+        ${dietHTML}
+      </div>
+    `;
+
+    // Show the result box
+    resultBox.style.display = "block";
+    resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+});
+</script>
+
+</body>
+</html>

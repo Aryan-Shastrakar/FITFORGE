@@ -1,0 +1,48 @@
+{
+  "yoga": {
+    "Leg": [
+      {
+        "name": "Warrior Pose",
+        "benefit": "Strengthens legs and improves balance",
+        "steps": [
+          "Stand straight with feet apart.",
+          "Bend right knee and stretch arms.",
+          "Hold for 30 seconds and switch sides."
+        ]
+      }
+    ],
+    "Back": [
+      {
+        "name": "Cobra Pose",
+        "benefit": "Strengthens the spine and relieves back pain",
+        "steps": [
+          "Lie on your stomach.",
+          "Place hands under shoulders and lift chest upward.",
+          "Hold for 15-20 seconds."
+        ]
+      }
+    ]
+  },
+  "diet": {
+    "Veg": {
+      "Leg": {
+        "eat": ["Spinach", "Lentils", "Almonds"],
+        "avoid": ["Junk Food", "Sugary Drinks"]
+      },
+      "default": {
+        "eat": ["Green Vegetables", "Fruits"],
+        "avoid": ["Fried Foods", "High Sugar"]
+      }
+    },
+    "Non-Veg": {
+      "Leg": {
+        "eat": ["Chicken Breast", "Fish", "Eggs"],
+        "avoid": ["Fast Food", "Soda"]
+      },
+      "default": {
+        "eat": ["Eggs", "Lean Meat"],
+        "avoid": ["Deep Fried Foods"]
+      }
+    }
+  }
+}
